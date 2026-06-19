@@ -1,0 +1,43 @@
+{
+  "total_instances": 226036,
+  "valid_labels": 226032,
+  "invalid_after_retries": 4,
+  "multi_gold_instances": 656,
+  "agree_count": 177895,
+  "disagree_count": 48137,
+  "overall_disagreement_rate": 0.21296542082536987,
+  "per_pos": [
+    {
+      "pos": "NOUN",
+      "total": 87002,
+      "valid": 87001,
+      "agree": 73356,
+      "disagree": 13645,
+      "disagreement_rate": 0.15683727773243986
+    },
+    {
+      "pos": "VERB",
+      "total": 88334,
+      "valid": 88331,
+      "agree": 61923,
+      "disagree": 26408,
+      "disagreement_rate": 0.29896638779137563
+    },
+    {
+      "pos": "ADJ",
+      "total": 31753,
+      "valid": 31753,
+      "agree": 26374,
+      "disagree": 5379,
+      "disagreement_rate": 0.16940131641104778
+    },
+    {
+      "pos": "ADV",
+      "total": 18947,
+      "valid": 18947,
+      "agree": 16242,
+      "disagree": 2705,
+      "disagreement_rate": 0.1427666649073732
+    }
+  ]
+}

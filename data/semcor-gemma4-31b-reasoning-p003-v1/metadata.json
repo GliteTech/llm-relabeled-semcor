@@ -1,0 +1,45 @@
+{
+  "dataset_id": "semcor-gemma4-31b-reasoning-p003-v1",
+  "paper_name": "SemCor-Gemma-4-31B",
+  "version": "1.0.0",
+  "date_released": "2026-06-19",
+  "source_corpus": "SemCor in the Raganato 2017 WSD Unified Evaluation Framework",
+  "sense_inventory": "WordNet 3.0",
+  "relabeler": {
+    "model": "google/gemma-4-31B-it",
+    "provider": "self-hosted vLLM on rented vast.ai H100 machines",
+    "reasoning_mode": true,
+    "prompt_id": "lexen-p003",
+    "decoding": "greedy"
+  },
+  "counts": {
+    "total_instances": 226036,
+    "valid_model_labels": 224905,
+    "invalid_after_retries": 1131,
+    "original_label_fallbacks": 1131,
+    "agreement_with_original_gold": 175774,
+    "disagreement_with_original_gold": 49131,
+    "overall_disagreement_rate": 0.21845223538827505
+  },
+  "costs": {
+    "active_compute_usd": 155.457651,
+    "real_vast_ai_rental_usd": 190.25
+  },
+  "tokens": {
+    "input_tokens": 113152379,
+    "output_tokens": 163319333,
+    "model_calls": 235555
+  },
+  "files": {
+    "replacement_gold_key": "semcor.gold.key.txt.gz",
+    "detailed_jsonl_dir": "detailed/",
+    "invalid_fallbacks": "invalid_fallbacks.jsonl",
+    "disagreement_stats": "disagreement_stats.json"
+  },
+  "notes": [
+    "The unchanged SemCor XML is not included in this repository.",
+    "Use scripts/reconstruct_dropin.py to create a full XML + gold-key drop-in folder.",
+    "Disagreement with original SemCor is not an error-rate estimate."
+  ]
+}
+

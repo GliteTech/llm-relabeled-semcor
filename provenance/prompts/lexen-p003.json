@@ -1,0 +1,21 @@
+{
+  "id": "lexen-p003",
+  "schema_version": "sensebench-prompt-v1",
+  "output_mode": "plain_sense_index",
+  "sense_order": "wordnet_frequency",
+  "context_window": {
+    "previous_sentences": 5,
+    "following_sentences": 1
+  },
+  "candidate_fields": {
+    "definition": true,
+    "synonyms": true,
+    "synonyms_max_per_sense": 6,
+    "examples": true,
+    "examples_max_per_sense": 2,
+    "pos": false,
+    "wordnet_id": false
+  },
+  "template": "Which numbered sense of \"{target_lemma}\" (marked with <t></t>) is used in the context below? Return only the number of the correct sense.\n\nContext: {context}\n\nSenses:\n{candidate_senses}"
+}
+

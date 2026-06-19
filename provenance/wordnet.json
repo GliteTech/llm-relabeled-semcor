@@ -1,0 +1,11 @@
+{
+  "version": "3.0",
+  "source": "Princeton WordNet",
+  "license_notice": "See NOTICE for the WordNet 3.0 notice.",
+  "use_in_release": [
+    "WordNet 3.0 sense keys",
+    "candidate sense keys in detailed JSONL",
+    "sense-key labels in replacement gold-key files"
+  ]
+}
+

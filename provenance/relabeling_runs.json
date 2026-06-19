@@ -1,0 +1,24 @@
+{
+  "runs": [
+    {
+      "dataset_id": "semcor-gpt55-low-p003-v1",
+      "task_id": "t0014_relabel_semcor_gpt55",
+      "dropin_task_id": "t0023_brainstorm_results_2",
+      "model": "gpt-5.5-2026-04-23",
+      "prompt_id": "lexen-p003",
+      "completed": "2026-06-18T09:23:24Z",
+      "cost_usd": 865.85503
+    },
+    {
+      "dataset_id": "semcor-gemma4-31b-reasoning-p003-v1",
+      "task_id": "t0015_relabel_semcor_gemma",
+      "model": "google/gemma-4-31B-it",
+      "prompt_id": "lexen-p003",
+      "completed": "2026-06-19T07:36:32Z",
+      "active_compute_cost_usd": 155.457651,
+      "real_rental_cost_usd": 190.25
+    }
+  ],
+  "full_provenance_repo": "https://github.com/GliteTech/research-semcor-relabeling"
+}
+

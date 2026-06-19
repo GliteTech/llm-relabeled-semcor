@@ -1,0 +1,13 @@
+build/
+dist/
+*.zip
+*.tmp
+*.log
+__pycache__/
+.DS_Store
+
+# Generated drop-in corpora. These contain upstream SemCor text and are
+# reconstructed locally from a user's existing Raganato/SemCor checkout.
+semcor.data.xml
+WSD_Training_Corpora*/
+

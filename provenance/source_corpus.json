@@ -1,0 +1,18 @@
+{
+  "name": "SemCor in the Raganato 2017 WSD Unified Evaluation Framework",
+  "source_url": "http://lcl.uniroma1.it/wsdeval/",
+  "download_url": "http://lcl.uniroma1.it/wsdeval/data/WSD_Training_Corpora.zip",
+  "instances": 226036,
+  "documents": 352,
+  "sentences": 37176,
+  "pos_counts": {
+    "NOUN": 87002,
+    "VERB": 88334,
+    "ADJ": 31753,
+    "ADV": 18947
+  },
+  "semcor_xml_sha256": "45003c51336fcb15b9d8a6556be65eaadf5bf3285ddbae763675000e28b00753",
+  "original_gold_key_sha256": "d5bb7966417fc1861c43a3851e03aa7b762b9004d9ffe7636637420d779259af",
+  "note": "The upstream XML is not redistributed in this release."
+}
+

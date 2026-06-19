@@ -1,0 +1,44 @@
+{
+  "dataset_id": "semcor-gpt55-low-p003-v1",
+  "paper_name": "SemCor-GPT-5.5",
+  "version": "1.0.0",
+  "date_released": "2026-06-19",
+  "source_corpus": "SemCor in the Raganato 2017 WSD Unified Evaluation Framework",
+  "sense_inventory": "WordNet 3.0",
+  "relabeler": {
+    "model": "gpt-5.5-2026-04-23",
+    "provider": "OpenAI API",
+    "reasoning_effort": "low",
+    "prompt_id": "lexen-p003",
+    "decoding": "deterministic API run"
+  },
+  "counts": {
+    "total_instances": 226036,
+    "valid_model_labels": 226032,
+    "invalid_after_retries": 4,
+    "original_label_fallbacks": 4,
+    "agreement_with_original_gold": 177895,
+    "disagreement_with_original_gold": 48137,
+    "overall_disagreement_rate": 0.21296542082536987
+  },
+  "costs": {
+    "openai_api_usd": 865.85503
+  },
+  "tokens": {
+    "input_tokens": 103553474,
+    "output_tokens": 11603114,
+    "api_calls": 226048
+  },
+  "files": {
+    "replacement_gold_key": "semcor.gold.key.txt.gz",
+    "detailed_jsonl_dir": "detailed/",
+    "invalid_fallbacks": "invalid_fallbacks.jsonl",
+    "disagreement_stats": "disagreement_stats.json"
+  },
+  "notes": [
+    "The unchanged SemCor XML is not included in this repository.",
+    "Use scripts/reconstruct_dropin.py to create a full XML + gold-key drop-in folder.",
+    "Disagreement with original SemCor is not an error-rate estimate."
+  ]
+}
+
