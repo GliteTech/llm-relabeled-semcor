@@ -115,7 +115,10 @@ def verify_dataset(
     for name in NOTICE_FILES:
         notice = dataset_dir / name
         canonical = canonical_notices[name]
-        if not notice.exists():
+        if not canonical.is_file():
+            errors.append(f"missing canonical SemCor notice: {canonical}")
+            continue
+        if not notice.is_file():
             errors.append(f"missing SemCor notice: {notice}")
         elif notice.read_bytes() != canonical.read_bytes():
             errors.append(f"SemCor notice differs from canonical copy: {notice}")

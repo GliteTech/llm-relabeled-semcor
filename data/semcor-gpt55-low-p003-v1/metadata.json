@@ -5,7 +5,7 @@
   "date_released": "2026-06-19",
   "source_corpus": "SemCor in the Raganato 2017 WSD Unified Evaluation Framework",
   "sense_inventory": "WordNet 3.0",
-  "license": "WordNet",
+  "license": "WordNet 1.6 / Semantic Concordance 1.6",
   "license_file": "LICENSE.semcor.txt",
   "mapping_notice": "README.semcor3.0",
   "relabeler": {

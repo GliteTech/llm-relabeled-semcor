@@ -29,7 +29,14 @@ Invalid Gemma outputs fall back to the original SemCor label.
 * `LICENSE.semcor.txt`: WordNet 1.6 / Semantic Concordance 1.6 license.
 * `README.semcor3.0`: official SemCor 3.0 mapping notice and UNT disclaimer.
 
-Use `../../scripts/reconstruct_dropin.py` to combine this gold key with your local copy
-of original `semcor.data.xml`.
+From the repository root, combine this gold key with your local copy of original
+`semcor.data.xml`:
+
+```bash
+python scripts/reconstruct_dropin.py \
+  --dataset data/semcor-gemma4-31b-reasoning-p003-v1 \
+  --semcor-xml /path/to/original/SemCor/semcor.data.xml \
+  --output-dir build/semcor-gemma4-31b-reasoning-p003-v1
+```
 
 Keep both notice files with every redistributed or reconstructed copy.
