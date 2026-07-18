@@ -11,6 +11,9 @@ import zipfile
 from pathlib import Path
 
 
+NOTICE_FILES = ("LICENSE.semcor.txt", "README.semcor3.0")
+
+
 def count_lines(path: Path) -> int:
     with path.open("rt", encoding="utf-8") as handle:
         return sum(1 for _ in handle)
@@ -28,12 +31,29 @@ def copy_gold_key(dataset_dir: Path, output_semcor_dir: Path) -> Path:
     return target
 
 
+def copy_notices(dataset_dir: Path, output_dir: Path) -> list[Path]:
+    copied: list[Path] = []
+    for name in NOTICE_FILES:
+        source = dataset_dir / name
+        if not source.exists():
+            raise FileNotFoundError(f"missing required SemCor notice: {source}")
+        target = output_dir / name
+        shutil.copy2(source, target)
+        copied.append(target)
+    return copied
+
+
 def make_zip(output_dir: Path, dataset_name: str) -> Path:
     archive = output_dir / f"WSD_Training_Corpora_{dataset_name}_Dropin.zip"
     semcor_dir = output_dir / "SemCor"
     entries = [
+        (output_dir / "LICENSE.semcor.txt", "WSD_Training_Corpora/LICENSE.semcor.txt"),
+        (output_dir / "README.semcor3.0", "WSD_Training_Corpora/README.semcor3.0"),
         (semcor_dir / "semcor.data.xml", "WSD_Training_Corpora/SemCor/semcor.data.xml"),
-        (semcor_dir / "semcor.gold.key.txt", "WSD_Training_Corpora/SemCor/semcor.gold.key.txt"),
+        (
+            semcor_dir / "semcor.gold.key.txt",
+            "WSD_Training_Corpora/SemCor/semcor.gold.key.txt",
+        ),
     ]
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for source, arcname in entries:
@@ -93,6 +113,7 @@ def main() -> int:
     target_xml = output_semcor_dir / "semcor.data.xml"
     shutil.copy2(semcor_xml, target_xml)
     target_gold = copy_gold_key(dataset_dir, output_semcor_dir)
+    notice_paths = copy_notices(dataset_dir, output_dir)
 
     gold_rows = count_lines(target_gold)
     if gold_rows != 226_036:
@@ -101,6 +122,8 @@ def main() -> int:
 
     print(f"wrote {target_xml}")
     print(f"wrote {target_gold}")
+    for notice_path in notice_paths:
+        print(f"wrote {notice_path}")
     print(f"gold rows: {gold_rows}")
 
     if args.zip:
@@ -112,4 +135,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

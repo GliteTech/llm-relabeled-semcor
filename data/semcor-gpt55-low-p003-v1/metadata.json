@@ -5,6 +5,9 @@
   "date_released": "2026-06-19",
   "source_corpus": "SemCor in the Raganato 2017 WSD Unified Evaluation Framework",
   "sense_inventory": "WordNet 3.0",
+  "license": "WordNet 1.6 / Semantic Concordance 1.6",
+  "license_file": "LICENSE.semcor.txt",
+  "mapping_notice": "README.semcor3.0",
   "relabeler": {
     "model": "gpt-5.5-2026-04-23",
     "provider": "OpenAI API",
@@ -33,7 +36,9 @@
     "replacement_gold_key": "semcor.gold.key.txt.gz",
     "detailed_jsonl_dir": "detailed/",
     "invalid_fallbacks": "invalid_fallbacks.jsonl",
-    "disagreement_stats": "disagreement_stats.json"
+    "disagreement_stats": "disagreement_stats.json",
+    "license": "LICENSE.semcor.txt",
+    "mapping_notice": "README.semcor3.0"
   },
   "notes": [
     "The unchanged SemCor XML is not included in this repository.",
@@ -41,4 +46,3 @@
     "Disagreement with original SemCor is not an error-rate estimate."
   ]
 }
-
