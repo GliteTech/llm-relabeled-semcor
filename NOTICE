@@ -13,6 +13,15 @@ Source corpus lineage:
   Disambiguation: A Unified Evaluation Framework and Empirical Comparison.
 * WordNet 3.0, Princeton University.
 
+SemCor licensing:
+
+SemCor 3.0 was mapped from SemCor 1.6 and is distributed under the
+WordNet 1.6 / Semantic Concordance 1.6 license. The official Princeton
+license and University of North Texas mapping notice are preserved verbatim
+in LICENSES/SEMCOR-1.6.txt and LICENSES/SEMCOR-3.0-MAPPING-NOTICE.txt.
+Physical copies accompany each dataset directory and must remain with every
+redistributed or modified copy.
+
 WordNet 3.0 notice:
 
 WordNet Release 3.0
@@ -46,4 +55,3 @@ advertising or publicity pertaining to distribution of the software
 and/or database. Title to copyright in this software, database and
 any associated documentation shall at all times remain with
 Princeton University and LICENSEE agrees to preserve same.
-

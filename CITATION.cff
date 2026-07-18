@@ -17,5 +17,4 @@ keywords:
   - wordnet
   - llm
   - dataset
-license: "LicenseRef-ResearchOnly"
-
+license: "WordNet"

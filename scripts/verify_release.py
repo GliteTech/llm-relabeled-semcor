@@ -29,6 +29,7 @@ EXPECTED_ROWS = 226_036
 FORBIDDEN_NAMES = {"semcor.data.xml"}
 FORBIDDEN_SUFFIXES = {".zip"}
 FORBIDDEN_JSON_KEYS = {"context", "marked_context", "sentence_text", "sentences"}
+NOTICE_FILES = ("LICENSE.semcor.txt", "README.semcor3.0")
 
 
 def sha256(path: Path) -> str:
@@ -99,11 +100,25 @@ def verify_no_upstream_text_files(errors: list[str]) -> None:
             errors.append(f"forbidden upstream corpus folder committed: {path}")
 
 
-def verify_dataset(rel_path: str, spec: dict[str, int | str], errors: list[str]) -> None:
+def verify_dataset(
+    rel_path: str, spec: dict[str, int | str], errors: list[str]
+) -> None:
     dataset_dir = ROOT / rel_path
     if not dataset_dir.exists():
         errors.append(f"missing dataset directory: {dataset_dir}")
         return
+
+    canonical_notices = {
+        "LICENSE.semcor.txt": ROOT / "LICENSES" / "SEMCOR-1.6.txt",
+        "README.semcor3.0": ROOT / "LICENSES" / "SEMCOR-3.0-MAPPING-NOTICE.txt",
+    }
+    for name in NOTICE_FILES:
+        notice = dataset_dir / name
+        canonical = canonical_notices[name]
+        if not notice.exists():
+            errors.append(f"missing SemCor notice: {notice}")
+        elif notice.read_bytes() != canonical.read_bytes():
+            errors.append(f"SemCor notice differs from canonical copy: {notice}")
 
     gold_path = dataset_dir / "semcor.gold.key.txt.gz"
     if not gold_path.exists():
@@ -126,7 +141,9 @@ def verify_dataset(rel_path: str, spec: dict[str, int | str], errors: list[str])
 
     detailed_paths = sorted((dataset_dir / "detailed").glob("*.jsonl.gz"))
     if len(detailed_paths) != 10:
-        errors.append(f"{dataset_dir}: expected 10 detailed parts, found {len(detailed_paths)}")
+        errors.append(
+            f"{dataset_dir}: expected 10 detailed parts, found {len(detailed_paths)}"
+        )
 
     label_field = str(spec["label_field"])
     total = 0
@@ -147,11 +164,17 @@ def verify_dataset(rel_path: str, spec: dict[str, int | str], errors: list[str])
                 invalid += 1
 
     if total != EXPECTED_ROWS:
-        errors.append(f"{dataset_dir}: expected {EXPECTED_ROWS} detailed rows, found {total}")
+        errors.append(
+            f"{dataset_dir}: expected {EXPECTED_ROWS} detailed rows, found {total}"
+        )
     if valid != spec["valid"]:
-        errors.append(f"{dataset_dir}: expected {spec['valid']} valid rows, found {valid}")
+        errors.append(
+            f"{dataset_dir}: expected {spec['valid']} valid rows, found {valid}"
+        )
     if invalid != spec["invalid"]:
-        errors.append(f"{dataset_dir}: expected {spec['invalid']} invalid rows, found {invalid}")
+        errors.append(
+            f"{dataset_dir}: expected {spec['invalid']} invalid rows, found {invalid}"
+        )
 
 
 def main() -> int:
